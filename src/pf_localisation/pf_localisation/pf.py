@@ -100,16 +100,16 @@ class PFLocaliser(PFLocaliserBase):
             # this is O(N*N) effectively if simplified, but O(N log N) with binary search. 
             # given N=200, linear search is fine.
             
-            # we select a particle index based on the random value
+            # this selects a particle index based on the random value
             # since normalised cumulative_weights[-1] is 1.0, r is in [0, 1]
             
             index = np.searchsorted(cumulative_weights, r)
             
-            # create a copy of the selected particle
+            # creates a copy of the selected particle
             selected_pose = self.particlecloud.poses[index]
             new_pose = Pose()
             
-            # add small noise to prevent particle depletion
+            # adds small noise to prevent particle depletion
             fuzz_pos = 0.05
             fuzz_rot = 0.02
             
